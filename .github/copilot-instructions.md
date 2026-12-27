@@ -3,17 +3,11 @@
 ## Build and verify
 
 - `npm run dev` — start the local site.
-- `npm run build` — generate the static site in `out/`.
 - `npm test` — run the tests.
-- `node --test tests/site-config.test.mjs` — run the focused Pages-path test file.
-- `npm run lint` — run ESLint.
-- `npm run typecheck` — run TypeScript checking.
 
 ## Architecture and conventions
 
-- `public/guide.html` is the canonical Ukrainian guide and contains its game rules, SVG diagrams, and interactive behavior. Keep it as the source of truth.
-- The Next.js root page hosts that guide in a full-viewport iframe.
-- `next.config.mjs` enables static export and derives the GitHub Pages project path from `GITHUB_REPOSITORY` in Actions. Avoid hardcoding asset or guide URLs without accounting for this base path.
-- The Pages workflow builds and deploys on pushes to `main`; preserve its static-export artifact path (`out/`).
+- `index.html` is the canonical Ukrainian guide and contains its game rules, SVG diagrams, styles, and interactive behavior. Keep it as the source of truth.
+- This is a dependency-free static site; do not introduce a framework or build step unless the task explicitly requires it.
+- The Pages workflow deploys the repository root on pushes to `main`.
 - Keep the guide usable on phones and larger screens; its existing layout includes safe-area spacing and responsive SVG diagrams.
-- Before changing Next.js APIs or configuration, follow `AGENTS.md` and consult the matching version-specific guide under `node_modules/next/dist/docs/`.

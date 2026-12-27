@@ -1,5 +1,5 @@
 export default function Home() {
-  const guidePath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/source/nardy-dovidnyk.html`;
+  const guidePath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/guide.html`;
 
   return (
     <main className="guide-shell">
